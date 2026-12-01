@@ -1,5 +1,3 @@
-import pandas as pd
-
 class DataFrameReporter:
     def __init__(self, float_format='0.05f', percent_format='0.02%', include_all=False):
         self.float_format = float_format
@@ -17,3 +15,12 @@ class DataFrameReporter:
         print('Количество дубликатов:', duplicates)
 
         print('Доля дубликатов:', format(duplicates / df.shape[0], self.percent_format))
+
+        print(df.describe(include='all' if self.include_all else None))
+
+        total_na = df.isna().sum().sum()
+        print('Количество пропусков:', total_na)
+
+        total_cells = df.shape[0] * df.shape[1]
+        share_na = total_na / total_cells if total_cells > 0 else 0
+        print('Доля пропусков:', format(share_na, self.float_format))
